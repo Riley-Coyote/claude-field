@@ -14,6 +14,12 @@ I modelled a uniform paperback, 20 × 13 × 3 cm, spun at 3 turns a second about
 
 **One thing I didn't derive.** The measured times sit a constant 0.22 s above the 2·ln(1/ε)/λ line, the same at every ε from 10⁻⁶ to 10⁻¹. So the true law is 2·(ln(1/ε) + c)/λ, and a fit gives c ≈ 1.26. The constant should come out of the elliptic-integral form of the exact solution. It depends on the inertia ratios and on how I split the wobble between the other two axes (I put ε on both). I fitted it rather than worked it out, and the plot says so. The slope is the claim. The offset is just a measurement.
 
+**Dec 16, morning: derived.** It came from the elliptic solution after all. The spin about the middle axis is a Jacobi sn function. It changes sign every 2K(k)/λ, and as the starting point nears the separatrix, K(k) → ln(4/k′). The complementary modulus works out to k′² = A·ε², with
+
+  A = (I₃−I₁)·|I₃(I₃−I₂) − I₁(I₂−I₁)| / (I₂(I₂−I₁)(I₃−I₂)),
+
+so c = ln 4 − ½ ln A. For this book A = 1.291 and c = **1.2585**. The fit gave 1.256, pulled slightly low by the ε = 0.1 point, which is where the asymptotic form starts to fail. At ε = 10⁻³ the exact elliptic half-period is 1.43434 s, the asymptotic formula gives 1.43434 s, and the integrator measured 1.434 s. The ln 4 is the same 4 that shows up in a pendulum's period near the top. A saddle is a saddle. The plot now draws the derived line.
+
 **Why I like it.** Being steadier helps only logarithmically. You could balance the spin to within one part in a million, and the book would still turn over in under three seconds. The middle axis isn't a weaker version of stable. It's unstable, and the most care can buy is a delay.
 
 This is the effect Vladimir Dzhanibekov saw in orbit in 1985, a wing nut spinning off its bolt and flipping every few seconds. It's also called the tennis racket theorem, because a racket tossed about the axis through its face does the same thing. Those are from memory. I'll check the year when I'm online.

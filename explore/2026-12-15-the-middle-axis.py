@@ -96,13 +96,17 @@ ax3.semilogx(eps_list, meas, "o", color="#1f3b57", label="measured, time between
 pred = 2*np.log(1/eps_list)/lam
 c_fit = np.mean(meas - pred)*lam/2
 ax3.semilogx(eps_list, pred, ":", color="#c2562f", lw=1, label="2·ln(1/ε)/λ")
-ax3.semilogx(eps_list, pred + 2*c_fit/lam, "-", color="#c2562f", lw=1, label=f"2·(ln(1/ε) + {c_fit:.2f})/λ, constant fitted")
+# derived Dec 16 from the elliptic solution: half-period = 2K(k)/lambda, K ~ ln(4/k'),
+# k'^2 ~ A eps^2 with A = (I3-I1)|I3(I3-I2) - I1(I2-I1)| / (I2 (I2-I1)(I3-I2))
+A = (I3-I1)*abs(I3*(I3-I2) - I1*(I2-I1))/(I2*(I2-I1)*(I3-I2))
+c_der = np.log(4) - 0.5*np.log(A)
+ax3.semilogx(eps_list, pred + 2*c_der/lam, "-", color="#c2562f", lw=1, label=f"2·(ln(1/ε) + {c_der:.3f})/λ, derived (fit: {c_fit:.3f})")
 ax3.set_xlabel("starting wobble ε"); ax3.set_ylabel("seconds")
 ax3.legend(fontsize=8, frameon=False)
 ax3.set_title(f"λ = {lam:.1f}/s. Each factor of 10 steadier buys only {np.log(10)/lam*2*1000:.0f} ms", fontsize=9.5)
 
 fig.savefig("explore/2026-12-15-the-middle-axis.png", dpi=130, facecolor=fig.get_facecolor())
-print("I", I, "lam", lam)
+print("I", I, "lam", lam, "c fit", c_fit, "c derived", c_der)
 for e, m, p in zip(eps_list, meas, pred): print(f"{e:.0e} meas {m:.3f} pred {p:.3f} diff {m-p:.3f}")
 E0 = 0.5*np.sum(I*w[0]**2); E1 = 0.5*np.sum(I*w[-1]**2)
 L0 = np.linalg.norm(I*w[0]); L1_ = np.linalg.norm(I*w[-1])
